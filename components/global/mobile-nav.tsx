@@ -2,15 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRODUCT_LINKS } from "./nav-links";
 
-interface MobileNavProps {
-  cartItemCount: number;
-}
-
-export function MobileNav({ cartItemCount }: MobileNavProps) {
+export function MobileNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
@@ -98,20 +94,6 @@ export function MobileNav({ cartItemCount }: MobileNavProps) {
                 className="block py-1.5 text-base font-medium text-foreground hover:text-primary"
               >
                 Como funciona
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/carrinho"
-                onClick={closeMenu}
-                className="inline-flex items-center gap-2 py-1.5 text-base font-medium text-foreground hover:text-primary"
-              >
-                <ShoppingBag
-                  aria-hidden="true"
-                  className="size-4 text-primary"
-                />
-                <span>Carrinho ({cartItemCount})</span>
               </Link>
             </li>
           </ul>

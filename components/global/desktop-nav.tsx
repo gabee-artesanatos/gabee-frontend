@@ -2,15 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ShoppingBag } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRODUCT_LINKS } from "./nav-links";
 
-interface DesktopNavProps {
-  cartItemCount: number;
-}
-
-export function DesktopNav({ cartItemCount }: DesktopNavProps) {
+export function DesktopNav() {
   const [productsOpen, setProductsOpen] = useState(false);
 
   const navLinkClass =
@@ -19,7 +15,7 @@ export function DesktopNav({ cartItemCount }: DesktopNavProps) {
   return (
     <nav
       aria-label="Navegação principal"
-      className="hidden items-center gap-7 md:flex lg:gap-9"
+      className="hidden items-center justify-center gap-8 md:flex lg:gap-10"
     >
       <Link href="/" className={navLinkClass}>
         Início
@@ -76,17 +72,6 @@ export function DesktopNav({ cartItemCount }: DesktopNavProps) {
 
       <Link href="/como-funciona" className={navLinkClass}>
         Como funciona
-      </Link>
-
-      <Link
-        href="/carrinho"
-        className={cn(
-          navLinkClass,
-          "inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 hover:border-primary/40 hover:bg-secondary/60"
-        )}
-      >
-        <ShoppingBag aria-hidden="true" className="size-4 text-primary" />
-        <span>Carrinho ({cartItemCount})</span>
       </Link>
     </nav>
   );
